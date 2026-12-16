@@ -17,7 +17,8 @@
 }
 
 html {
-  scroll-behavior: smooth
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height, 128px)
 }
 
 body {
@@ -33,7 +34,8 @@ a {
   text-decoration: none
 }
 
-a:focus-visible {
+a:focus-visible,
+.menu-toggle:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 5px
 }
@@ -80,6 +82,16 @@ p {
   width: 30px;
   height: 2px;
   background: var(--gold)
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10
+}
+
+.menu-toggle {
+  display: none
 }
 
 .topbar {
@@ -546,6 +558,53 @@ p {
     flex-wrap: wrap
   }
 
+  .menu-toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid currentColor;
+    cursor: pointer
+  }
+
+  .menu-toggle[aria-expanded="true"] {
+    color: var(--blue-dark);
+    background: var(--gold);
+    border-color: var(--gold)
+  }
+
+  .menu-toggle[aria-expanded="true"] path:first-child,
+  .menu-toggle[aria-expanded="false"] path:last-child,
+  .menu-toggle:not([hidden])[aria-expanded="false"] + .nav {
+    display: none
+  }
+
+  .menu-toggle[aria-expanded="true"] + .nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100vh - var(--header-height, 128px));
+    max-height: calc(100dvh - var(--header-height, 128px));
+    overflow-y: auto;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px 5% 20px;
+    background: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 12px 24px #0a142540
+  }
+
+  .nav a:not(.button) {
+    padding: 12px 0;
+    border-bottom: 1px solid #ffffff24
+  }
+
+  .nav .button {
+    margin-top: 16px
+  }
+
   .hero {
     min-height: 550px
   }
@@ -592,24 +651,22 @@ p {
   }
 
   .header .wrap {
-    display: block
+    min-height: 72px;
+    padding: 12px 0;
+    gap: 8px
+  }
+
+  .brand {
+    gap: 8px
+  }
+
+  .brand strong {
+    font-size: clamp(.85rem, 4.4vw, 1.1rem)
   }
 
   .brand svg {
     width: 43px;
     height: 43px
-  }
-
-  .nav {
-    margin-top: 16px;
-    gap: 15px;
-    font-size: .76rem
-  }
-
-  .nav .button {
-    padding: 8px 12px;
-    min-height: 36px;
-    font-size: .72rem
   }
 
   .hero {
@@ -716,3 +773,4 @@ p {
     transition: none
   }
 }
+
